@@ -1440,6 +1440,24 @@
   @media (prefers-reduced-motion: reduce) {
     #flashlight-overlay, #flashlight-toggle, #sunset-scroll-overlay { transition: none; }
   }
+
+/* RELIABLE INTERACTION LAYER */
+.magnetic-ready { transition: transform .18s ease-out !important; }
+.interactive-glow { position: relative; }
+.interactive-glow::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0; background:radial-gradient(300px circle at var(--glow-x,50%) var(--glow-y,50%),rgba(232,201,122,.24),transparent 72%); transition:opacity .2s ease; }
+.interactive-glow.glow-active::after { opacity:1; }
+.section-title.reliable-reveal { opacity:0; transform:translateY(30px); transition:opacity .7s ease,transform .7s ease; }
+.section-title.reliable-reveal.is-visible { opacity:1; transform:translateY(0); }
+.hero-photo-main { will-change:transform; }
+.exp-timeline { --career-fill:0%; }
+.exp-timeline::before { background:linear-gradient(to bottom,var(--gold) 0%,var(--gold) var(--career-fill),rgba(201,168,76,.16) var(--career-fill),rgba(201,168,76,.16) 100%) !important; }
+.exp-item.is-current { background:linear-gradient(90deg,rgba(201,168,76,.11),transparent 85%); box-shadow:-3px 0 0 var(--gold); }
+.exp-item.is-current::before { box-shadow:0 0 0 6px rgba(201,168,76,.16),0 0 20px var(--gold); }
+@media (prefers-reduced-motion:reduce) {
+ .magnetic-ready,.section-title.reliable-reveal { transition:none !important; }
+ .section-title.reliable-reveal { opacity:1; transform:none; }
+}
+
 </style>
 </head>
 <body>
@@ -2605,5 +2623,99 @@
     if (e.key === 'Escape') closeBlog();
   });
 </script>
+
+<script>
+/* RELIABLE INTERACTION LAYER: runs independently of the main page script */
+(function () {
+  function initialiseInteractions() {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // Magnetic CTA buttons
+    if (fine && !reduced) {
+      document.querySelectorAll('.cta-btn,.cta-btn-outline,.submit-btn').forEach(el => {
+        el.classList.add('magnetic-ready');
+        el.addEventListener('pointermove', ev => {
+          const r = el.getBoundingClientRect();
+          const x = (ev.clientX - r.left - r.width / 2) * .14;
+          const y = (ev.clientY - r.top - r.height / 2) * .14;
+          el.style.transform = 'translate(' + Math.max(-10,Math.min(10,x)) + 'px,' + Math.max(-8,Math.min(8,y)) + 'px)';
+        });
+        el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+      });
+
+      // Pointer-following card glow
+      document.querySelectorAll('.stat-card,.skill-card,.achievement-card,.testimonial-card,.blog-card,.tool-item').forEach(card => {
+        card.classList.add('interactive-glow');
+        card.addEventListener('pointermove', ev => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--glow-x',(ev.clientX-r.left)+'px');
+          card.style.setProperty('--glow-y',(ev.clientY-r.top)+'px');
+          card.classList.add('glow-active');
+        });
+        card.addEventListener('pointerleave', () => card.classList.remove('glow-active'));
+      });
+    }
+
+    // Reveal headings safely, with a visible fallback
+    const headings = document.querySelectorAll('.section-title');
+    if (!reduced && 'IntersectionObserver' in window) {
+      headings.forEach(h => h.classList.add('reliable-reveal'));
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {threshold:0.05,rootMargin:'0px 0px -5% 0px'});
+      headings.forEach(h => revealObserver.observe(h));
+    }
+
+    // Gentle photo parallax while scrolling
+    const photo = document.querySelector('.hero-photo-main');
+    if (photo && fine && !reduced) {
+      let queued = false;
+      const movePhoto = () => {
+        const y = Math.max(-24,Math.min(24,window.scrollY * .035));
+        photo.style.transform = 'translate3d(0,' + y + 'px,0)';
+        queued = false;
+      };
+      window.addEventListener('scroll',() => {
+        if (!queued) { queued = true; requestAnimationFrame(movePhoto); }
+      },{passive:true});
+      movePhoto();
+    }
+
+    // Career timeline fill and active role
+    const timeline = document.querySelector('.exp-timeline');
+    const roles = timeline ? Array.from(timeline.querySelectorAll('.exp-item')) : [];
+    if (timeline && roles.length) {
+      const updateFill = () => {
+        const r = timeline.getBoundingClientRect();
+        const travelled = Math.max(0,Math.min(r.height,window.innerHeight*.58-r.top));
+        timeline.style.setProperty('--career-fill',(travelled/Math.max(1,r.height)*100)+'%');
+      };
+      window.addEventListener('scroll',updateFill,{passive:true});
+      window.addEventListener('resize',updateFill);
+      updateFill();
+      if ('IntersectionObserver' in window) {
+        const roleObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              roles.forEach(role => role.classList.remove('is-current'));
+              entry.target.classList.add('is-current');
+            }
+          });
+        },{rootMargin:'-35% 0px -45% 0px',threshold:0});
+        roles.forEach(role => roleObserver.observe(role));
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',initialiseInteractions,{once:true});
+  else initialiseInteractions();
+})();
+</script>
+
 </body>
 </html>
