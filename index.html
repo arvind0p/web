@@ -1351,9 +1351,68 @@
       text-align: center;
     }
   }
+
+  /* FLASHLIGHT MODE */
+  #flashlight-overlay {
+    --flash-x: 50vw;
+    --flash-y: 50vh;
+    position: fixed;
+    inset: 0;
+    z-index: 9996;
+    pointer-events: none;
+    opacity: 1;
+    background: radial-gradient(
+      circle 190px at var(--flash-x) var(--flash-y),
+      rgba(0,0,0,0) 0,
+      rgba(0,0,0,0.10) 105px,
+      rgba(0,0,0,0.78) 165px,
+      rgba(0,0,0,0.91) 230px
+    );
+    transition: opacity 0.25s ease;
+  }
+  body.flashlight-off #flashlight-overlay { opacity: 0; }
+  #flashlight-toggle {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10005;
+    border: 1px solid rgba(201,168,76,0.65);
+    border-radius: 999px;
+    padding: 11px 16px;
+    background: rgba(17,17,17,0.94);
+    color: #E8C97A;
+    font: 600 11px 'Space Mono', monospace;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 5px 24px rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+  }
+  #flashlight-toggle:hover { background: #242424; }
+  body.light-mode #flashlight-toggle {
+    background: rgba(248,245,239,0.96);
+    color: #6d5216;
+  }
+  @media (max-width: 768px) {
+    #flashlight-toggle { right: 14px; bottom: 14px; padding: 10px 13px; }
+    #flashlight-overlay {
+      background: radial-gradient(
+        circle 155px at var(--flash-x) var(--flash-y),
+        rgba(0,0,0,0) 0,
+        rgba(0,0,0,0.12) 85px,
+        rgba(0,0,0,0.76) 140px,
+        rgba(0,0,0,0.90) 195px
+      );
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #flashlight-overlay, #flashlight-toggle { transition: none; }
+  }
 </style>
 </head>
 <body>
+<div id="flashlight-overlay" aria-hidden="true"></div>
+<button id="flashlight-toggle" type="button" aria-pressed="true" aria-label="Turn flashlight effect off">☼ FLASHLIGHT ON</button>
+
 
 <div id="progress-bar"></div>
 <div class="cursor" id="cursor"></div>
@@ -2098,6 +2157,27 @@
 <div id="toast"></div>
 
 <script>
+
+  // FLASHLIGHT MODE
+  const flashlightOverlay = document.getElementById('flashlight-overlay');
+  const flashlightToggle = document.getElementById('flashlight-toggle');
+  const moveFlashlight = (x, y) => {
+    flashlightOverlay.style.setProperty('--flash-x', x + 'px');
+    flashlightOverlay.style.setProperty('--flash-y', y + 'px');
+  };
+  document.addEventListener('pointermove', event => {
+    moveFlashlight(event.clientX, event.clientY);
+  }, { passive: true });
+  document.addEventListener('pointerdown', event => {
+    moveFlashlight(event.clientX, event.clientY);
+  }, { passive: true });
+  flashlightToggle.addEventListener('click', () => {
+    const isOff = document.body.classList.toggle('flashlight-off');
+    flashlightToggle.textContent = isOff ? '☼ FLASHLIGHT OFF' : '☼ FLASHLIGHT ON';
+    flashlightToggle.setAttribute('aria-pressed', String(!isOff));
+    flashlightToggle.setAttribute('aria-label', isOff ? 'Turn flashlight effect on' : 'Turn flashlight effect off');
+  });
+
   // PROGRESS BAR
   const progressBar = document.getElementById('progress-bar');
   window.addEventListener('scroll', () => {
