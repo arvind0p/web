@@ -1352,6 +1352,20 @@
     }
   }
 
+  /* SUNSET SCROLL ATMOSPHERE */
+  #sunset-scroll-overlay {
+    --sunset-progress: 0;
+    position: fixed;
+    inset: 0;
+    z-index: 9995;
+    pointer-events: none;
+    opacity: calc(0.10 + var(--sunset-progress) * 0.34);
+    background: radial-gradient(ellipse 95% 42% at 50% 105%, rgba(255,111,54,0.34) 0%, rgba(205,75,83,0.18) 42%, transparent 76%), linear-gradient(180deg, rgba(255,190,105,0.025) 0%, rgba(255,135,78,0.045) 42%, rgba(116,64,112,0.16) 100%);
+    mix-blend-mode: screen;
+    transition: opacity 0.35s ease;
+  }
+  body.light-mode #sunset-scroll-overlay { mix-blend-mode: multiply; opacity: calc(0.045 + var(--sunset-progress) * 0.15); }
+
   /* FLASHLIGHT MODE */
   #flashlight-overlay {
     --flash-x: 50vw;
@@ -1405,11 +1419,12 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    #flashlight-overlay, #flashlight-toggle { transition: none; }
+    #flashlight-overlay, #flashlight-toggle, #sunset-scroll-overlay { transition: none; }
   }
 </style>
 </head>
 <body>
+<div id="sunset-scroll-overlay" aria-hidden="true"></div>
 <div id="flashlight-overlay" aria-hidden="true"></div>
 <button id="flashlight-toggle" type="button" aria-pressed="true" aria-label="Turn flashlight effect off">☼ FLASHLIGHT ON</button>
 
@@ -2178,12 +2193,24 @@
     flashlightToggle.setAttribute('aria-label', isOff ? 'Turn flashlight effect on' : 'Turn flashlight effect off');
   });
 
-  // PROGRESS BAR
+  // PROGRESS BAR + SUNSET SCROLL EFFECT
   const progressBar = document.getElementById('progress-bar');
+  const sunsetOverlay = document.getElementById('sunset-scroll-overlay');
+  let scrollFramePending = false;
+  function updateScrollAtmosphere() {
+    const scrollableHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / scrollableHeight));
+    progressBar.style.width = (progress * 100) + '%';
+    sunsetOverlay.style.setProperty('--sunset-progress', progress.toFixed(3));
+    scrollFramePending = false;
+  }
   window.addEventListener('scroll', () => {
-    const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
-    progressBar.style.width = scrolled + '%';
-  });
+    if (!scrollFramePending) {
+      scrollFramePending = true;
+      window.requestAnimationFrame(updateScrollAtmosphere);
+    }
+  }, { passive: true });
+  updateScrollAtmosphere();
 
   // CURSOR
   const cursor = document.getElementById('cursor');
