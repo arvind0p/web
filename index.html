@@ -1352,18 +1352,20 @@
     }
   }
 
-  /* FOLLOW CURSOR LABEL */
-  #follow-cursor {
-    position: fixed; top: 0; left: 0; z-index: 10004; pointer-events: none;
-    color: var(--gold-light); font: 700 10px 'Space Mono', monospace;
-    letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap;
-    opacity: 0; transform: translate(18px, 18px) scale(0.88);
-    transition: opacity 0.22s ease, transform 0.22s ease;
-    text-shadow: 0 0 12px rgba(232,201,122,0.55);
+  /* GOLD RIPPLE CURSOR TRAIL */
+  .cursor-ripple {
+    position: fixed; left: 0; top: 0; width: 18px; height: 18px;
+    border: 1.5px solid rgba(232,201,122,0.9); border-radius: 50%;
+    pointer-events: none; z-index: 10004; transform: translate(-50%,-50%) scale(0.25);
+    opacity: 0.9; animation: cursorRipple 0.85s ease-out forwards;
+    box-shadow: 0 0 12px rgba(201,168,76,0.28);
   }
-  #follow-cursor.visible { opacity: 1; transform: translate(18px, 18px) scale(1); }
-  @media (hover: none), (max-width: 768px) { #follow-cursor { display: none; } }
-  @media (prefers-reduced-motion: reduce) { #follow-cursor { transition: none; } }
+  @keyframes cursorRipple {
+    0% { opacity: 0.85; transform: translate(-50%,-50%) scale(0.25); }
+    65% { opacity: 0.42; }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(4.2); }
+  }
+  @media (prefers-reduced-motion: reduce) { .cursor-ripple { animation-duration: 0.35s; } }
 
   /* FLASHLIGHT MODE */
   #flashlight-overlay {
@@ -1430,7 +1432,7 @@
 <div id="progress-bar"></div>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
-<div id="follow-cursor" aria-hidden="true">FOLLOW</div>
+
 
 <!-- NAV -->
 <nav>
@@ -2200,15 +2202,20 @@
     progressBar.style.width = (progress * 100) + '%';
   }, { passive: true });
 
-  // FOLLOW LABEL TRACKS POINTER
-  const followLabel = document.getElementById('follow-cursor');
+  // RIPPLE TRAIL FOLLOWS MOUSE MOVEMENT
+  let lastRippleAt = 0;
   document.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
-    followLabel.style.left = event.clientX + 'px';
-    followLabel.style.top = event.clientY + 'px';
-    followLabel.classList.add('visible');
+    const now = performance.now();
+    if (now - lastRippleAt < 95) return;
+    lastRippleAt = now;
+    const ripple = document.createElement('span');
+    ripple.className = 'cursor-ripple';
+    ripple.style.left = event.clientX + 'px';
+    ripple.style.top = event.clientY + 'px';
+    document.body.appendChild(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
   }, { passive: true });
-  document.addEventListener('pointerleave', () => followLabel.classList.remove('visible'));
 
   // CURSOR
   const cursor = document.getElementById('cursor');
