@@ -1352,31 +1352,18 @@
     }
   }
 
-  /* SUNSET SCROLL ATMOSPHERE */
-  #sunset-scroll-overlay {
-    --sunset-progress: 0;
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    pointer-events: none;
-    opacity: calc(0.28 + var(--sunset-progress) * 0.52);
-    background:
-      radial-gradient(ellipse 115% 62% at 50% 108%,
-        rgba(255,102,35,0.78) 0%,
-        rgba(245,91,62,0.52) 30%,
-        rgba(181,75,104,0.30) 58%,
-        transparent 82%),
-      linear-gradient(180deg,
-        rgba(255,174,92,0.10) 0%,
-        rgba(255,126,75,0.16) 48%,
-        rgba(120,61,112,0.38) 100%);
-    mix-blend-mode: screen;
-    transition: opacity 0.45s ease;
+  /* FOLLOW CURSOR LABEL */
+  #follow-cursor {
+    position: fixed; top: 0; left: 0; z-index: 10004; pointer-events: none;
+    color: var(--gold-light); font: 700 10px 'Space Mono', monospace;
+    letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap;
+    opacity: 0; transform: translate(18px, 18px) scale(0.88);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    text-shadow: 0 0 12px rgba(232,201,122,0.55);
   }
-  body.light-mode #sunset-scroll-overlay {
-    mix-blend-mode: multiply;
-    opacity: calc(0.10 + var(--sunset-progress) * 0.22);
-  }
+  #follow-cursor.visible { opacity: 1; transform: translate(18px, 18px) scale(1); }
+  @media (hover: none), (max-width: 768px) { #follow-cursor { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #follow-cursor { transition: none; } }
 
   /* FLASHLIGHT MODE */
   #flashlight-overlay {
@@ -1436,7 +1423,6 @@
 </style>
 </head>
 <body>
-<div id="sunset-scroll-overlay" aria-hidden="true"></div>
 <div id="flashlight-overlay" aria-hidden="true"></div>
 <button id="flashlight-toggle" type="button" aria-pressed="true" aria-label="Turn flashlight effect off">☼ FLASHLIGHT ON</button>
 
@@ -1444,6 +1430,7 @@
 <div id="progress-bar"></div>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
+<div id="follow-cursor" aria-hidden="true">FOLLOW</div>
 
 <!-- NAV -->
 <nav>
@@ -2205,24 +2192,23 @@
     flashlightToggle.setAttribute('aria-label', isOff ? 'Turn flashlight effect on' : 'Turn flashlight effect off');
   });
 
-  // PROGRESS BAR + SUNSET SCROLL EFFECT
+  // SCROLL PROGRESS BAR
   const progressBar = document.getElementById('progress-bar');
-  const sunsetOverlay = document.getElementById('sunset-scroll-overlay');
-  let scrollFramePending = false;
-  function updateScrollAtmosphere() {
+  window.addEventListener('scroll', () => {
     const scrollableHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const progress = Math.min(1, Math.max(0, window.scrollY / scrollableHeight));
     progressBar.style.width = (progress * 100) + '%';
-    sunsetOverlay.style.setProperty('--sunset-progress', progress.toFixed(3));
-    scrollFramePending = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!scrollFramePending) {
-      scrollFramePending = true;
-      window.requestAnimationFrame(updateScrollAtmosphere);
-    }
   }, { passive: true });
-  updateScrollAtmosphere();
+
+  // FOLLOW LABEL TRACKS POINTER
+  const followLabel = document.getElementById('follow-cursor');
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    followLabel.style.left = event.clientX + 'px';
+    followLabel.style.top = event.clientY + 'px';
+    followLabel.classList.add('visible');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => followLabel.classList.remove('visible'));
 
   // CURSOR
   const cursor = document.getElementById('cursor');
