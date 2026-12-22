@@ -292,6 +292,24 @@ body.light-mode .ocean-background{opacity:.18;mix-blend-mode:multiply}
 .page-view-hidden{display:none!important}
 .nav-links a[aria-current="page"],.mobile-nav a[aria-current="page"]{color:var(--gold2);font-weight:700}
 
+
+/* HERO TOP GAP FIX: align content to the top instead of vertically centering it beside the portrait */
+.hero{
+  min-height:0!important;
+  height:auto!important;
+  align-items:start!important;
+  padding-top:26px!important;
+  padding-bottom:42px!important;
+}
+.hero-content{align-self:start!important;margin-top:0!important}
+.hero-photo-wrap{align-self:start!important;margin-top:0!important}
+@media(max-width:900px){
+  .hero{padding-top:24px!important;padding-bottom:34px!important}
+}
+@media(max-width:680px){
+  .hero{padding-top:22px!important;padding-bottom:30px!important;gap:24px!important}
+}
+
 </style>
 
 </head>
