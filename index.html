@@ -397,6 +397,28 @@ nav,.mobile-nav,section[data-page],footer,#progress-bar,.cursor,.cursor-ring{
   z-index:1;
 }
 
+
+/* FIXED HEADER: remove top gap and keep navigation visible while scrolling */
+html{scroll-padding-top:76px!important}
+body{padding-top:0!important}
+nav{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  margin:0!important;
+  transform:none!important;
+  z-index:10000!important;
+}
+.mobile-nav{top:76px!important;z-index:9999!important}
+#progress-bar{z-index:10002!important}
+@media(max-width:680px){
+  html{scroll-padding-top:66px!important}
+  nav{height:66px!important}
+  .mobile-nav{top:66px!important}
+}
+
 </style>
 
 </head>
