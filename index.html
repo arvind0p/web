@@ -694,6 +694,74 @@ body.light-mode button,body.light-mode .btn,body.light-mode .cta-btn,body.light-
  border-color:rgba(121,91,45,.42)!important;
 }
 
+
+/* SITE-WIDE SPACING CLEANUP: remove oversized vertical gaps consistently */
+section:not(.hero){
+  padding-top:48px!important;
+  padding-bottom:48px!important;
+}
+section[style*="padding-top"]{
+  padding-top:18px!important;
+  padding-bottom:22px!important;
+}
+.section-title{
+  margin-bottom:20px!important;
+}
+.section-label{
+  margin-bottom:7px!important;
+}
+#about p{
+  margin-bottom:11px!important;
+}
+.stats-grid,.skills-grid,.achievements-grid,.testimonials-grid,.blogs-grid,.contact-grid,.tools-grid{
+  row-gap:14px!important;
+}
+.stat-card{
+  padding:19px 17px!important;
+}
+.exp-item{
+  margin-bottom:18px!important;
+  padding:21px 23px!important;
+}
+.exp-timeline{
+  padding-bottom:0!important;
+}
+.service-card,.skill-card,.achievement-card,.testimonial-card,.blog-card,.contact-item,.education-card,.project-card,.info-card{
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+.contact-grid{
+  gap:20px!important;
+}
+.blog-overlay-content{
+  padding:32px!important;
+}
+@media(max-width:900px){
+  section:not(.hero){
+    padding-top:38px!important;
+    padding-bottom:38px!important;
+  }
+}
+@media(max-width:680px){
+  section:not(.hero){
+    padding:32px 20px!important;
+  }
+  section[style*="padding-top"]{
+    padding-top:14px!important;
+    padding-bottom:18px!important;
+  }
+  .section-title{
+    margin-bottom:16px!important;
+  }
+  .exp-item{
+    margin-bottom:15px!important;
+    padding:17px!important;
+  }
+  .blog-overlay-content{
+    padding:26px 18px!important;
+  }
+}
+
 </style>
 
 </head>
