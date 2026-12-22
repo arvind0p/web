@@ -159,12 +159,16 @@ section[style*="padding-top"]{padding-top:0!important;padding-bottom:45px!import
 .blog-stat-card,.blog-comparison-card{padding:16px;background:var(--surface2);border:1px solid var(--line);border-radius:10px}
 .blog-stat-number{font-size:24px;color:var(--gold2)}.blog-stat-label{font-size:11px;color:var(--muted)}
 .blog-table{width:100%;border-collapse:collapse}.blog-table td,.blog-table th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
-.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px}
-.contact-details{display:grid;gap:18px}
-.contact-item{display:flex;gap:14px;align-items:flex-start}
-.contact-icon{color:var(--gold);font-size:19px}
-.contact-label{font:10px "Space Mono",monospace;color:var(--gold);text-transform:uppercase}
-.contact-value{color:#d5dbe4;font-size:13px;overflow-wrap:anywhere}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.contact-info{display:grid;gap:13px;min-width:0}
+.contact-item{display:grid;grid-template-columns:42px minmax(0,1fr) 18px;align-items:center;gap:14px;min-width:0;padding:15px 16px;background:linear-gradient(145deg,rgba(23,29,38,.82),rgba(17,21,28,.72));border:1px solid var(--line);border-radius:12px;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.contact-item[href]:hover{transform:translateY(-2px);border-color:rgba(201,166,107,.48);background:var(--surface2)}
+.contact-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(201,166,107,.1);color:var(--gold2);font-size:18px}
+.contact-copy{display:grid;gap:4px;min-width:0}
+.contact-label{font:10px "Space Mono",monospace;color:var(--gold);text-transform:uppercase;letter-spacing:.7px}
+.contact-value{color:#d5dbe4;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.contact-arrow{justify-self:end;color:var(--gold2);font-size:18px;transition:transform .2s ease}
+.contact-item[href]:hover .contact-arrow{transform:translateX(3px)}
 .contact-form{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .form-group{margin-bottom:16px}
 .form-group label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
@@ -186,7 +190,7 @@ body.flashlight-on #flashlight-overlay{opacity:1}
 .interactive-glow:hover{border-color:rgba(201,166,107,.45)}
 @media(min-width:1200px){.hero{padding-left:0;padding-right:0}}
 @media(max-width:900px){nav{padding:0 22px}.nav-links{gap:10px}.nav-links a{font-size:9px}.hero{gap:35px;padding-top:75px}.skills-grid,.achievements-grid,.testimonials-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){html{scroll-padding-top:70px}nav{height:66px}.nav-links{display:none}.theme-toggle{margin-left:auto}.hamburger{display:flex;width:30px;height:30px;flex-direction:column;justify-content:center;gap:5px;background:none;border:0;padding:3px}.hamburger span{height:1px;background:var(--text);width:23px}.mobile-nav{position:fixed;z-index:1000;top:66px;left:0;right:0;padding:18px 25px 24px;background:#0d1118;border-bottom:1px solid var(--line);display:none;flex-direction:column;gap:13px}.mobile-nav.open{display:flex}.hero{min-height:auto;grid-template-columns:1fr;padding:70px 24px 55px;gap:38px}.hero h1{font-size:76px}.hero-photo-wrap{justify-self:center;max-width:390px}.hero-photo-main{aspect-ratio:4/4.5}section:not(.hero){padding:65px 24px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat-card{padding:18px 14px}.stat-number{font-size:34px}.exp-item{padding:20px}.exp-header{display:block}.exp-date{text-align:left;margin-top:5px}.skills-grid,.achievements-grid,.testimonials-grid,.blogs-grid,.contact-grid{grid-template-columns:1fr}.tools-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{gap:28px}.blog-overlay-content{padding:35px 20px}.blog-stat-grid,.blog-comparison{grid-template-columns:1fr 1fr}.philosophy-quote{padding:22px;font-size:21px}#flashlight-toggle{right:10px;bottom:10px;padding:7px 10px;font-size:9px}}
+@media(max-width:680px){.cursor,.cursor-ring,.cursor-ripple{display:none!important}.contact-grid{gap:24px}.contact-item{grid-template-columns:40px minmax(0,1fr) 16px;padding:13px 14px;gap:12px}.contact-icon{width:38px;height:38px}html{scroll-padding-top:70px}nav{height:66px}.nav-links{display:none}.theme-toggle{margin-left:auto}.hamburger{display:flex;width:30px;height:30px;flex-direction:column;justify-content:center;gap:5px;background:none;border:0;padding:3px}.hamburger span{height:1px;background:var(--text);width:23px}.mobile-nav{position:fixed;z-index:1000;top:66px;left:0;right:0;padding:18px 25px 24px;background:#0d1118;border-bottom:1px solid var(--line);display:none;flex-direction:column;gap:13px}.mobile-nav.open{display:flex}.hero{min-height:auto;grid-template-columns:1fr;padding:70px 24px 55px;gap:38px}.hero h1{font-size:76px}.hero-photo-wrap{justify-self:center;max-width:390px}.hero-photo-main{aspect-ratio:4/4.5}section:not(.hero){padding:65px 24px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat-card{padding:18px 14px}.stat-number{font-size:34px}.exp-item{padding:20px}.exp-header{display:block}.exp-date{text-align:left;margin-top:5px}.skills-grid,.achievements-grid,.testimonials-grid,.blogs-grid,.contact-grid{grid-template-columns:1fr}.tools-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{gap:28px}.blog-overlay-content{padding:35px 20px}.blog-stat-grid,.blog-comparison{grid-template-columns:1fr 1fr}.philosophy-quote{padding:22px;font-size:21px}#flashlight-toggle{right:10px;bottom:10px;padding:7px 10px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 
@@ -861,7 +865,7 @@ body.flashlight-on #flashlight-overlay{opacity:1}
     <div class="contact-info">
       <a href="mailto:unfold.arvind@gmail.com" class="contact-item">
         <div class="contact-icon">📧</div>
-        <div class="contact-details">
+        <div class="contact-copy">
           <div class="contact-label">Email</div>
           <div class="contact-value">unfold.arvind@gmail.com</div>
         </div>
@@ -869,7 +873,7 @@ body.flashlight-on #flashlight-overlay{opacity:1}
       </a>
       <a href="https://wa.me/919026217441" target="_blank" class="contact-item">
         <div class="contact-icon">📱</div>
-        <div class="contact-details">
+        <div class="contact-copy">
           <div class="contact-label">Phone / WhatsApp</div>
           <div class="contact-value">+91 90262 17441</div>
         </div>
@@ -877,7 +881,7 @@ body.flashlight-on #flashlight-overlay{opacity:1}
       </a>
       <a href="https://www.linkedin.com/in/arvind14/" target="_blank" class="contact-item">
         <div class="contact-icon">💼</div>
-        <div class="contact-details">
+        <div class="contact-copy">
           <div class="contact-label">LinkedIn</div>
           <div class="contact-value">linkedin.com/in/arvind14</div>
         </div>
@@ -885,7 +889,7 @@ body.flashlight-on #flashlight-overlay{opacity:1}
       </a>
       <a href="https://arvind0p.github.io/web" target="_blank" class="contact-item">
         <div class="contact-icon">🌐</div>
-        <div class="contact-details">
+        <div class="contact-copy">
           <div class="contact-label">Portfolio Website</div>
           <div class="contact-value">arvind0p.github.io/web</div>
         </div>
@@ -893,7 +897,7 @@ body.flashlight-on #flashlight-overlay{opacity:1}
       </a>
       <div class="contact-item" style="cursor:default;">
         <div class="contact-icon">📍</div>
-        <div class="contact-details">
+        <div class="contact-copy">
           <div class="contact-label">Location</div>
           <div class="contact-value">Lucknow, Uttar Pradesh, India</div>
         </div>
