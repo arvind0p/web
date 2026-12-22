@@ -419,6 +419,69 @@ nav{
   .mobile-nav{top:66px!important}
 }
 
+
+/* GLOBAL GLASS CARDS: let the aquarium footage remain visible through every content card */
+:root{
+  --glass-card-dark:rgba(13,22,31,.48);
+  --glass-card-light:rgba(15,28,39,.34);
+  --glass-card-border:rgba(205,231,239,.19);
+}
+.stat-card,
+.exp-item,
+.skill-card,
+.achievement-card,
+.testimonial-card,
+.tool-item,
+.blog-card,
+.contact-item,
+.blog-stat-card,
+.blog-comparison-card,
+.blog-overlay-content,
+.contact-form,
+.service-card,
+.education-card,
+.project-card,
+.info-card{
+  background:var(--glass-card-dark)!important;
+  border:1px solid var(--glass-card-border)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(135%)!important;
+  backdrop-filter:blur(12px) saturate(135%)!important;
+  box-shadow:0 10px 32px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.stat-card:hover,
+.exp-item:hover,
+.skill-card:hover,
+.achievement-card:hover,
+.testimonial-card:hover,
+.tool-item:hover,
+.blog-card:hover,
+.contact-item:hover{
+  background:rgba(17,31,43,.58)!important;
+  border-color:rgba(205,231,239,.29)!important;
+}
+body.light-mode .stat-card,
+body.light-mode .exp-item,
+body.light-mode .skill-card,
+body.light-mode .achievement-card,
+body.light-mode .testimonial-card,
+body.light-mode .tool-item,
+body.light-mode .blog-card,
+body.light-mode .contact-item,
+body.light-mode .blog-stat-card,
+body.light-mode .blog-comparison-card,
+body.light-mode .blog-overlay-content,
+body.light-mode .contact-form,
+body.light-mode .service-card,
+body.light-mode .education-card,
+body.light-mode .project-card,
+body.light-mode .info-card{
+  background:rgba(239,247,250,.48)!important;
+  border-color:rgba(48,75,91,.20)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(145%)!important;
+  backdrop-filter:blur(12px) saturate(145%)!important;
+  box-shadow:0 10px 30px rgba(10,35,48,.08),inset 0 1px 0 rgba(255,255,255,.25)!important;
+}
+
 </style>
 
 </head>
