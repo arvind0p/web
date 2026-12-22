@@ -334,6 +334,30 @@ body.light-mode .ocean-background{opacity:.18;mix-blend-mode:multiply}
   .hero[data-page="home"] .hero-content{margin-top:0!important}
 }
 
+
+/* HEADER / HOME HERO OVERLAP FIX */
+.hero[data-page="home"]{
+  padding-top:28px!important;
+  min-height:0!important;
+  align-items:start!important;
+}
+.hero[data-page="home"] .hero-content{
+  margin-top:0!important;
+  padding-top:0!important;
+  align-self:start!important;
+}
+.hero[data-page="home"] .hero-photo-wrap{
+  margin-top:0!important;
+  align-self:start!important;
+}
+@media(max-width:900px){
+  .hero[data-page="home"]{padding-top:24px!important}
+  .hero[data-page="home"] .hero-content{margin-top:0!important}
+}
+@media(max-width:680px){
+  .hero[data-page="home"]{padding-top:20px!important;gap:22px!important}
+}
+
 </style>
 
 </head>
