@@ -87,8 +87,8 @@ nav{height:76px;padding:0 max(5vw,calc((100vw - var(--max))/2));display:flex;ali
 .nav-links{display:flex;align-items:center;gap:clamp(12px,1.7vw,24px);margin-left:auto}
 .nav-links a,.mobile-nav a{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#b5bdc9}
 .nav-links a:hover,.mobile-nav a:hover{color:var(--gold2)}
-.theme-toggle,#flashlight-toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:50%;width:38px;height:38px;cursor:pointer}
-#flashlight-toggle{position:fixed;right:18px;bottom:18px;z-index:999;border-radius:30px;width:auto;height:auto;padding:9px 14px;font:10px "Space Mono",monospace;letter-spacing:.5px}
+.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:50%;width:38px;height:38px;cursor:pointer}
+
 .hamburger,.mobile-nav{display:none}
 .hero{max-width:var(--max);margin:auto;min-height:650px;padding:100px 28px 90px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:65px}
 .hero-subtitle,.section-label{font:11px "Space Mono",monospace;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
@@ -180,8 +180,7 @@ footer{padding:35px 24px;border-top:1px solid var(--line);text-align:center;colo
 .footer-logo{font:26px "Cormorant Garamond",serif;color:var(--gold)}
 .footer-social{display:flex;justify-content:center;gap:18px;margin:12px}
 .footer-social a:hover{color:var(--gold)}
-#flashlight-overlay{position:fixed;inset:0;z-index:998;pointer-events:none;background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),transparent 0,rgba(0,0,0,.58) 100%);opacity:.0;transition:opacity .25s}
-body.flashlight-on #flashlight-overlay{opacity:1}
+
 .cursor,.cursor-ring{position:fixed;left:-100px;top:-100px;z-index:1003;pointer-events:none;border-radius:50%}
 .cursor{width:5px;height:5px;background:var(--gold)}
 .cursor-ring{width:28px;height:28px;border:1px solid rgba(201,166,107,.55);transform:translate(-11px,-11px)}
@@ -190,7 +189,7 @@ body.flashlight-on #flashlight-overlay{opacity:1}
 .interactive-glow:hover{border-color:rgba(201,166,107,.45)}
 @media(min-width:1200px){.hero{padding-left:0;padding-right:0}}
 @media(max-width:900px){nav{padding:0 22px}.nav-links{gap:10px}.nav-links a{font-size:9px}.hero{gap:35px;padding-top:75px}.skills-grid,.achievements-grid,.testimonials-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.cursor,.cursor-ring,.cursor-ripple{display:none!important}.contact-grid{gap:24px}.contact-item{grid-template-columns:40px minmax(0,1fr) 16px;padding:13px 14px;gap:12px}.contact-icon{width:38px;height:38px}html{scroll-padding-top:70px}nav{height:66px}.nav-links{display:none}.theme-toggle{margin-left:auto}.hamburger{display:flex;width:30px;height:30px;flex-direction:column;justify-content:center;gap:5px;background:none;border:0;padding:3px}.hamburger span{height:1px;background:var(--text);width:23px}.mobile-nav{position:fixed;z-index:1000;top:66px;left:0;right:0;padding:18px 25px 24px;background:#0d1118;border-bottom:1px solid var(--line);display:none;flex-direction:column;gap:13px}.mobile-nav.open{display:flex}.hero{min-height:auto;grid-template-columns:1fr;padding:70px 24px 55px;gap:38px}.hero h1{font-size:76px}.hero-photo-wrap{justify-self:center;max-width:390px}.hero-photo-main{aspect-ratio:4/4.5}section:not(.hero){padding:65px 24px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat-card{padding:18px 14px}.stat-number{font-size:34px}.exp-item{padding:20px}.exp-header{display:block}.exp-date{text-align:left;margin-top:5px}.skills-grid,.achievements-grid,.testimonials-grid,.blogs-grid,.contact-grid{grid-template-columns:1fr}.tools-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{gap:28px}.blog-overlay-content{padding:35px 20px}.blog-stat-grid,.blog-comparison{grid-template-columns:1fr 1fr}.philosophy-quote{padding:22px;font-size:21px}#flashlight-toggle{right:10px;bottom:10px;padding:7px 10px;font-size:9px}}
+@media(max-width:680px){.cursor,.cursor-ring,.cursor-ripple{display:none!important}.contact-grid{gap:24px}.contact-item{grid-template-columns:40px minmax(0,1fr) 16px;padding:13px 14px;gap:12px}.contact-icon{width:38px;height:38px}html{scroll-padding-top:70px}nav{height:66px}.nav-links{display:none}.theme-toggle{margin-left:auto}.hamburger{display:flex;width:30px;height:30px;flex-direction:column;justify-content:center;gap:5px;background:none;border:0;padding:3px}.hamburger span{height:1px;background:var(--text);width:23px}.mobile-nav{position:fixed;z-index:1000;top:66px;left:0;right:0;padding:18px 25px 24px;background:#0d1118;border-bottom:1px solid var(--line);display:none;flex-direction:column;gap:13px}.mobile-nav.open{display:flex}.hero{min-height:auto;grid-template-columns:1fr;padding:70px 24px 55px;gap:38px}.hero h1{font-size:76px}.hero-photo-wrap{justify-self:center;max-width:390px}.hero-photo-main{aspect-ratio:4/4.5}section:not(.hero){padding:65px 24px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat-card{padding:18px 14px}.stat-number{font-size:34px}.exp-item{padding:20px}.exp-header{display:block}.exp-date{text-align:left;margin-top:5px}.skills-grid,.achievements-grid,.testimonials-grid,.blogs-grid,.contact-grid{grid-template-columns:1fr}.tools-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{gap:28px}.blog-overlay-content{padding:35px 20px}.blog-stat-grid,.blog-comparison{grid-template-columns:1fr 1fr}.philosophy-quote{padding:22px;font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* INTERACTIVE DEEP-OCEAN BACKGROUND */
@@ -207,8 +206,6 @@ body:before{z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(11,62,9
 </head>
 <body>
 <canvas id="ocean-background" class="ocean-background" aria-hidden="true"></canvas>
-<div id="flashlight-overlay" aria-hidden="true"></div>
-<button id="flashlight-toggle" type="button" aria-pressed="true" aria-label="Turn flashlight effect off">☼ FLASHLIGHT ON</button>
 
 
 <div id="progress-bar"></div>
@@ -957,26 +954,6 @@ body:before{z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(11,62,9
 <div id="toast"></div>
 
 <script>
-
-  // FLASHLIGHT MODE
-  const flashlightOverlay = document.getElementById('flashlight-overlay');
-  const flashlightToggle = document.getElementById('flashlight-toggle');
-  const moveFlashlight = (x, y) => {
-    flashlightOverlay.style.setProperty('--flash-x', x + 'px');
-    flashlightOverlay.style.setProperty('--flash-y', y + 'px');
-  };
-  document.addEventListener('pointermove', event => {
-    moveFlashlight(event.clientX, event.clientY);
-  }, { passive: true });
-  document.addEventListener('pointerdown', event => {
-    moveFlashlight(event.clientX, event.clientY);
-  }, { passive: true });
-  flashlightToggle.addEventListener('click', () => {
-    const isOff = document.body.classList.toggle('flashlight-off');
-    flashlightToggle.textContent = isOff ? '☼ FLASHLIGHT OFF' : '☼ FLASHLIGHT ON';
-    flashlightToggle.setAttribute('aria-pressed', String(!isOff));
-    flashlightToggle.setAttribute('aria-label', isOff ? 'Turn flashlight effect on' : 'Turn flashlight effect off');
-  });
 
   // SCROLL PROGRESS BAR
   const progressBar = document.getElementById('progress-bar');
