@@ -358,11 +358,28 @@ body.light-mode .ocean-background{opacity:.18;mix-blend-mode:multiply}
   .hero[data-page="home"]{padding-top:20px!important;gap:22px!important}
 }
 
+
+/* REAL FOOTAGE AQUARIUM BACKGROUND */
+.aquarium-background{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#031522}
+.aquarium-video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center;opacity:.76;filter:saturate(.82) brightness(.62) contrast(1.08)}
+.aquarium-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,10,18,.48),rgba(1,16,28,.20) 48%,rgba(1,9,18,.58));}
+.aquarium-ripples{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body{isolation:isolate;background:transparent}
+nav,section,footer,.mobile-nav,#progress-bar,.cursor,.cursor-ring{position:relative;z-index:1}
+body.light-mode .aquarium-video{opacity:.58;filter:saturate(.72) brightness(.78) contrast(1.04)}
+body.light-mode .aquarium-shade{background:linear-gradient(180deg,rgba(235,244,247,.34),rgba(220,237,242,.12) 48%,rgba(2,22,34,.30))}
+
 </style>
 
 </head>
 <body>
-<canvas id="ocean-background" class="ocean-background" aria-hidden="true"></canvas>
+<div class="aquarium-background" aria-hidden="true">
+  <video class="aquarium-video" autoplay muted loop playsinline preload="auto" poster="./assets/aquarium-poster.jpg">
+    <source src="./assets/aquarium-background.mp4" type="video/mp4">
+  </video>
+  <div class="aquarium-shade"></div>
+  <canvas id="aquarium-ripples" class="aquarium-ripples"></canvas>
+</div>
 
 
 <div id="progress-bar"></div>
@@ -1648,202 +1665,19 @@ body.light-mode .ocean-background{opacity:.18;mix-blend-mode:multiply}
 })();
 </script>
 
+
+
 <script>
-
-/* DEEP OCEAN SCENE: animated water, foam, fish, distant vessels and touch ripples */
-(function initOceanScene() {
-  const canvas = document.getElementById('ocean-background');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  let w = 0, h = 0, dpr = 1, raf = 0, scroll = window.scrollY || 0;
-  const pointer = { x:-1000, y:-1000, tx:-1000, ty:-1000, active:false };
-  const ripples = [];
-  const fish = [
-    {x:.12,y:.70,s:.72,v:13,d:1},
-    {x:.27,y:.82,s:.48,v:9,d:-1},
-    {x:.68,y:.73,s:.62,v:11,d:1},
-    {x:.84,y:.88,s:.42,v:8,d:-1},
-    {x:.48,y:.92,s:.36,v:7,d:1}
-  ];
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    w = window.innerWidth; h = window.innerHeight;
-    canvas.width = Math.round(w*dpr);
-    canvas.height = Math.round(h*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  resize();
-  window.addEventListener('resize', resize, {passive:true});
-  window.addEventListener('scroll', () => { scroll = window.scrollY || 0; }, {passive:true});
-  window.addEventListener('pointermove', e => {
-    pointer.tx=e.clientX; pointer.ty=e.clientY; pointer.active=true;
-  }, {passive:true});
-  window.addEventListener('pointerleave', () => { pointer.active=false; }, {passive:true});
-  window.addEventListener('pointerdown', e => {
-    pointer.tx=e.clientX; pointer.ty=e.clientY; pointer.active=true;
-    ripples.push({x:e.clientX,y:e.clientY,r:2,a:.85});
-    if (ripples.length>10) ripples.shift();
-  }, {passive:true});
-
-  function wavePath(base, amp, length, speed, phase, time, stroke, alpha, width) {
-    ctx.beginPath();
-    for (let x=-12; x<=w+12; x+=5) {
-      const p=x/length + time*speed + phase;
-      const swell=Math.sin(p*Math.PI*2)*amp + Math.sin(p*Math.PI*3.3+phase)*amp*.22;
-      const dx=x-pointer.x, dy=base-pointer.y;
-      const dist=Math.sqrt(dx*dx+dy*dy);
-      const touch=pointer.active ? Math.max(0,1-dist/340)*Math.sin(dist*.028-time*2.2)*10 : 0;
-      const y=base+swell+touch+Math.sin(scroll*.001+phase)*7;
-      if (x===-12) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-    }
-    ctx.strokeStyle=stroke.replace('{a}',alpha);
-    ctx.lineWidth=width;
-    ctx.stroke();
-  }
-
-  function drawShip(x,y,scale,time) {
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.scale(scale,scale);
-    const bob=Math.sin(time*1.2+x*.01)*2;
-    ctx.translate(0,bob);
-    ctx.fillStyle='rgba(4,12,20,.82)';
-    ctx.beginPath();
-    ctx.moveTo(-42,0); ctx.lineTo(39,0); ctx.lineTo(27,10); ctx.lineTo(-29,10); ctx.closePath(); ctx.fill();
-    ctx.fillRect(-12,-15,25,15);
-    ctx.fillRect(-4,-27,3,12);
-    ctx.fillStyle='rgba(178,205,213,.45)';
-    ctx.beginPath(); ctx.moveTo(-1,-26); ctx.lineTo(20,-7); ctx.lineTo(-1,-7); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle='rgba(202,224,230,.5)'; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(-48,12); ctx.quadraticCurveTo(-18,17,8,12); ctx.quadraticCurveTo(28,9,51,14); ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawFish(x,y,size,direction,time) {
-    ctx.save();
-    ctx.translate(x,y+Math.sin(time*2+x*.02)*4);
-    ctx.scale(size*direction,size);
-    ctx.fillStyle='rgba(133,190,204,.38)';
-    ctx.beginPath();
-    ctx.moveTo(-17,0); ctx.quadraticCurveTo(-5,-11,12,-2); ctx.quadraticCurveTo(17,0,12,3); ctx.quadraticCurveTo(-5,11,-17,0); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-15,0); ctx.lineTo(-25,-8); ctx.lineTo(-24,8); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-1,-5); ctx.lineTo(5,-12); ctx.lineTo(8,-3); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='rgba(220,239,242,.72)';
-    ctx.beginPath(); ctx.arc(8,-1,1.2,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-  }
-
-  function draw(timeMs) {
-    const t=timeMs*.001;
-    ctx.clearRect(0,0,w,h);
-
-    // Deep water base with a brighter distant horizon.
-    const horizon=h*.39+Math.sin(scroll*.0008)*8;
-    const sea=ctx.createLinearGradient(0,horizon-20,0,h);
-    sea.addColorStop(0,'rgba(18,83,111,.19)');
-    sea.addColorStop(.22,'rgba(7,48,72,.28)');
-    sea.addColorStop(.65,'rgba(3,25,43,.34)');
-    sea.addColorStop(1,'rgba(1,11,23,.28)');
-    ctx.fillStyle=sea; ctx.fillRect(0,horizon-25,w,h-horizon+25);
-
-    const skyGlow=ctx.createRadialGradient(w*.53,horizon,0,w*.53,horizon,w*.62);
-    skyGlow.addColorStop(0,'rgba(111,185,201,.15)');
-    skyGlow.addColorStop(.45,'rgba(36,111,139,.07)');
-    skyGlow.addColorStop(1,'rgba(2,18,31,0)');
-    ctx.fillStyle=skyGlow; ctx.fillRect(0,horizon-180,w,h-horizon+180);
-
-    // Moving reflections across the open water.
-    for(let i=0;i<95;i++){
-      const row=i%19, col=Math.floor(i/19);
-      const y=horizon+24+row*(Math.max(120,h-horizon-40)/19);
-      const drift=(t*(10+row*1.4)*(col%2?1:-1));
-      const x=((col*147+row*53+drift)%(w+180)+w+180)%(w+180)-90;
-      const len=8+(i%6)*7;
-      const shimmer=.035+(.025*Math.sin(t*2+i));
-      ctx.beginPath();
-      ctx.moveTo(x,y+Math.sin(t*1.4+i)*3);
-      ctx.quadraticCurveTo(x+len*.5,y-2,x+len,y+1);
-      ctx.strokeStyle='rgba(158,213,225,'+Math.max(.012,shimmer)+')';
-      ctx.lineWidth=.8+(i%3)*.25; ctx.stroke();
-    }
-
-    // Broad swells and small wind-driven wavelets.
-    const layers=[
-      {y:horizon+8,a:9,l:245,v:.10,p:0,c:'rgba(119,194,212,.34)',lw:1.8},
-      {y:horizon+38,a:14,l:310,v:-.08,p:1.2,c:'rgba(66,151,180,.29)',lw:1.5},
-      {y:horizon+82,a:19,l:365,v:.07,p:2.4,c:'rgba(47,126,158,.25)',lw:1.6},
-      {y:horizon+137,a:24,l:430,v:-.055,p:3.7,c:'rgba(34,103,139,.22)',lw:1.5},
-      {y:horizon+202,a:28,l:510,v:.045,p:4.8,c:'rgba(29,82,117,.20)',lw:1.4}
-    ];
-    layers.forEach(L=>wavePath(L.y,L.a,L.l,L.v,L.p,t,L.c,'',L.lw));
-
-    // Breaking wave crests and sea foam, concentrated along the moving swell.
-    for(let band=0;band<4;band++){
-      const base=horizon+35+band*58;
-      for(let x=-30;x<w+30;x+=22){
-        const phase=x/(210+band*55)+t*(band%2?.16:-.13)+band*1.8;
-        const crest=Math.sin(phase*Math.PI*2);
-        if(crest>.78){
-          const y=base-crest*(8+band*2);
-          ctx.beginPath();
-          ctx.moveTo(x,y);
-          ctx.quadraticCurveTo(x+8,y-3,x+16,y+1);
-          ctx.strokeStyle='rgba(192,229,233,'+(.12+(crest-.78)*.42)+')';
-          ctx.lineWidth=1.1; ctx.stroke();
-          if((Math.floor(x/22)+band)%3===0){
-            ctx.fillStyle='rgba(194,228,233,.18)';
-            ctx.beginPath(); ctx.arc(x+9,y-3,1.1,0,Math.PI*2); ctx.fill();
-          }
-        }
-      }
-    }
-
-    // Distant silhouettes of cargo and sailing vessels.
-    drawShip(w*.23,horizon-10,.72,t);
-    drawShip(w*.77,horizon+3,.46,t*.8);
-
-    // Small schools of fish moving below the surface.
-    fish.forEach((f,i)=>{
-      f.x+=f.v*.016*f.d;
-      if(f.x>w+60)f.x=-60;
-      if(f.x<-60)f.x=w+60;
-      drawFish(f.x,h*f.y,f.s,f.d,t+i);
-    });
-
-    // Pointer-driven surface light and local wave disturbance.
-    if(pointer.active){
-      pointer.x+=(pointer.tx-pointer.x)*.14;
-      pointer.y+=(pointer.ty-pointer.y)*.14;
-      const glow=ctx.createRadialGradient(pointer.x,pointer.y,0,pointer.x,pointer.y,220);
-      glow.addColorStop(0,'rgba(95,190,211,.16)');
-      glow.addColorStop(.5,'rgba(39,122,153,.06)');
-      glow.addColorStop(1,'rgba(10,60,86,0)');
-      ctx.fillStyle=glow; ctx.fillRect(pointer.x-220,pointer.y-220,440,440);
-    }
-
-    ripples.splice(0,ripples.length,...ripples.filter(r=>r.a>.02));
-    ripples.forEach(r=>{
-      r.r+=2.5; r.a*=.982;
-      for(let ring=0;ring<3;ring++){
-        ctx.beginPath();
-        ctx.ellipse(r.x,r.y,r.r+ring*13,(r.r+ring*13)*.27,0,0,Math.PI*2);
-        ctx.strokeStyle='rgba(180,225,235,'+(r.a*(1-ring*.25))+')';
-        ctx.lineWidth=1.2; ctx.stroke();
-      }
-    });
-
-    raf=requestAnimationFrame(draw);
-  }
-  raf=requestAnimationFrame(draw);
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)cancelAnimationFrame(raf);
-    else raf=requestAnimationFrame(draw);
-  });
+/* Subtle pointer/touch ripples over the real aquarium footage */
+(function(){
+ const c=document.getElementById('aquarium-ripples'); if(!c)return;
+ const x=c.getContext('2d'); let w=0,h=0,d=1,raf=0; const rings=[];
+ function resize(){d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}
+ resize();addEventListener('resize',resize,{passive:true});
+ addEventListener('pointerdown',e=>{rings.push({x:e.clientX,y:e.clientY,r:3,a:.55});if(rings.length>8)rings.shift()},{passive:true});
+ function draw(){x.clearRect(0,0,w,h);for(let i=rings.length-1;i>=0;i--){const p=rings[i];p.r+=2.1;p.a*=.975;for(let j=0;j<2;j++){x.beginPath();x.ellipse(p.x,p.y,p.r+j*10,(p.r+j*10)*.32,0,0,Math.PI*2);x.strokeStyle='rgba(190,235,245,'+(p.a*(1-j*.3))+')';x.lineWidth=1;x.stroke()}if(p.a<.015)rings.splice(i,1)}raf=requestAnimationFrame(draw)}
+ draw();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()});
 })();
-
 </script>
 </body>
 </html>
