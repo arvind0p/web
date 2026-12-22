@@ -127,19 +127,19 @@
 })();
 
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#090b0f;--surface:#11151c;--surface2:#171d26;--text:#edf0f5;--muted:#a1aaba;--line:rgba(255,255,255,.1);--gold:#c9a66b;--gold2:#e4c58e;--max:1160px;--radius:18px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;font-size:15px;line-height:1.75;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",sans-serif;font-size:15px;line-height:1.75;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 8%,rgba(201,166,107,.09),transparent 34%),radial-gradient(ellipse at 5% 55%,rgba(71,98,130,.09),transparent 38%)}
 a{color:inherit;text-decoration:none;transition:color .25s,background .25s,border-color .25s}
 button{font:inherit}
 img{display:block;max-width:100%}
 #progress-bar{position:fixed;z-index:1002;top:0;left:0;height:2px;width:0;background:var(--gold)}
 nav{height:76px;padding:0 max(5vw,calc((100vw - var(--max))/2));display:flex;align-items:center;gap:28px;position:sticky;top:0;z-index:100;background:rgba(9,11,15,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav-logo{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:700;letter-spacing:2px;color:var(--gold)}
+.nav-logo{font-family:"Syne",serif;font-size:27px;font-weight:700;letter-spacing:2px;color:var(--gold)}
 .nav-links{display:flex;align-items:center;gap:clamp(12px,1.7vw,24px);margin-left:auto}
 .nav-links a,.mobile-nav a{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#b5bdc9}
 .nav-links a:hover,.mobile-nav a:hover{color:var(--gold2)}
@@ -147,8 +147,8 @@ nav{height:76px;padding:0 max(5vw,calc((100vw - var(--max))/2));display:flex;ali
 
 .hamburger,.mobile-nav{display:none}
 .hero{max-width:var(--max);margin:auto;min-height:500px;padding:48px 28px 55px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:65px}
-.hero-subtitle,.section-label{font:11px "Space Mono",monospace;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
-.hero h1{font:clamp(64px,8vw,108px)/.88 "Cormorant Garamond",serif;letter-spacing:-3px;margin:25px 0 22px;font-weight:500}
+.hero-subtitle,.section-label{font:11px "Space Grotesk",monospace;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:clamp(64px,8vw,108px)/.88 "Syne",serif;letter-spacing:-3px;margin:25px 0 22px;font-weight:500}
 .hero-role{font-size:14px;color:#d8dce4;letter-spacing:.3px}
 .hero-description{max-width:560px;color:var(--muted);font-size:15px;margin:22px 0 30px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:13px}
@@ -162,16 +162,16 @@ nav{height:76px;padding:0 max(5vw,calc((100vw - var(--max))/2));display:flex;ali
 .hero-photo-img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .hero-photo-frame{position:absolute;inset:15px;border:1px solid rgba(255,255,255,.28);pointer-events:none}
 .hero-photo-bg{position:absolute;inset:auto -20px -24px 45%;height:45%;background:var(--gold);opacity:.12;z-index:-1}
-.hero-photo-label{position:absolute;bottom:20px;left:20px;padding:8px 12px;background:rgba(9,11,15,.78);font:9px "Space Mono",monospace;letter-spacing:1px}
-.promoted-tag{margin-top:16px;color:var(--muted);font:10px "Space Mono",monospace;letter-spacing:1px;text-align:right}
+.hero-photo-label{position:absolute;bottom:20px;left:20px;padding:8px 12px;background:rgba(9,11,15,.78);font:9px "Space Grotesk",monospace;letter-spacing:1px}
+.promoted-tag{margin-top:16px;color:var(--muted);font:10px "Space Grotesk",monospace;letter-spacing:1px;text-align:right}
 section:not(.hero){max-width:var(--max);margin:0 auto;padding:90px 28px}
 section[style*="padding-top"]{padding-top:0!important;padding-bottom:45px!important}
 .section-label{margin-bottom:10px}
-.section-title{font:clamp(38px,5vw,56px)/1.05 "Cormorant Garamond",serif;font-weight:500;letter-spacing:-.5px;margin:0 0 32px}
+.section-title{font:clamp(38px,5vw,56px)/1.05 "Syne",serif;font-weight:500;letter-spacing:-.5px;margin:0 0 32px}
 #about p{max-width:900px;color:#b4bdc9;margin:0 0 17px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat-card{padding:24px 20px;background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:12px}
-.stat-number{font:42px "Cormorant Garamond",serif;color:var(--gold2)}
+.stat-number{font:42px "Syne",serif;color:var(--gold2)}
 .stat-label{font-size:11px;color:var(--muted);letter-spacing:.5px}
 .exp-timeline{position:relative;padding-left:30px}
 .exp-timeline:before{content:"";position:absolute;left:5px;top:5px;bottom:5px;width:1px;background:linear-gradient(var(--gold),rgba(201,166,107,.12))}
@@ -192,7 +192,7 @@ section[style*="padding-top"]{padding-top:0!important;padding-bottom:45px!import
 .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .tool-item{display:flex;align-items:center;gap:12px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .tool-icon{font-size:19px}.tool-name{font-size:13px;color:#d4dae3}
-.philosophy-quote{margin:35px 0;padding:28px 32px;border-left:2px solid var(--gold);background:var(--surface);font:italic 24px/1.45 "Cormorant Garamond",serif;color:var(--gold2)}
+.philosophy-quote{margin:35px 0;padding:28px 32px;border-left:2px solid var(--gold);background:var(--surface);font:italic 24px/1.45 "Syne",serif;color:var(--gold2)}
 .testimonial-author{display:flex;align-items:center;gap:12px;margin-top:20px}
 .testimonial-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#252b34;color:var(--gold)}
 .testimonial-info{font-size:12px;color:var(--muted)}
@@ -200,8 +200,8 @@ section[style*="padding-top"]{padding-top:0!important;padding-bottom:45px!import
 .blog-card{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .blog-image{width:100%;aspect-ratio:16/9;object-fit:cover}
 .blog-card>div:not(.blog-image){padding:20px}
-.blog-date,.case-study-meta{font:10px "Space Mono",monospace;color:var(--gold)}
-.blog-title{font:25px/1.15 "Cormorant Garamond",serif;margin:9px 0}
+.blog-date,.case-study-meta{font:10px "Space Grotesk",monospace;color:var(--gold)}
+.blog-title{font:25px/1.15 "Syne",serif;margin:9px 0}
 .blog-excerpt{font-size:13px;color:var(--muted)}
 .blog-read-btn{display:inline-block;margin-top:12px;color:var(--gold2);font-size:11px;text-transform:uppercase;letter-spacing:1px}
 .blog-overlay{display:none;position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.88);padding:5vh 18px;overflow:auto}
@@ -210,7 +210,7 @@ section[style*="padding-top"]{padding-top:0!important;padding-bottom:45px!import
 .blog-overlay-close{position:absolute;right:18px;top:12px;background:none;border:0;color:var(--text);font-size:28px;cursor:pointer}
 .blog-overlay-meta{font-size:12px;color:var(--gold);margin:10px 0 24px}
 .case-study-container{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.case-study-title{font:34px "Cormorant Garamond",serif}.case-study-section{margin-top:22px;color:var(--muted)}
+.case-study-title{font:34px "Syne",serif}.case-study-section{margin-top:22px;color:var(--muted)}
 .blog-stat-grid,.blog-comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .blog-stat-card,.blog-comparison-card{padding:16px;background:var(--surface2);border:1px solid var(--line);border-radius:10px}
 .blog-stat-number{font-size:24px;color:var(--gold2)}.blog-stat-label{font-size:11px;color:var(--muted)}
@@ -221,19 +221,19 @@ section[style*="padding-top"]{padding-top:0!important;padding-bottom:45px!import
 .contact-item[href]:hover{transform:translateY(-2px);border-color:rgba(201,166,107,.48);background:var(--surface2)}
 .contact-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(201,166,107,.1);color:var(--gold2);font-size:18px}
 .contact-copy{display:grid;gap:4px;min-width:0}
-.contact-label{font:10px "Space Mono",monospace;color:var(--gold);text-transform:uppercase;letter-spacing:.7px}
+.contact-label{font:10px "Space Grotesk",monospace;color:var(--gold);text-transform:uppercase;letter-spacing:.7px}
 .contact-value{color:#d5dbe4;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .contact-arrow{justify-self:end;color:var(--gold2);font-size:18px;transition:transform .2s ease}
 .contact-item[href]:hover .contact-arrow{transform:translateX(3px)}
 .contact-form{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .form-group{margin-bottom:16px}
 .form-group label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
-.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 14px;background:#0b0e13;border:1px solid var(--line);border-radius:7px;color:var(--text);font:13px "DM Sans",sans-serif;outline:none}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 14px;background:#0b0e13;border:1px solid var(--line);border-radius:7px;color:var(--text);font:13px "Manrope",sans-serif;outline:none}
 .form-group input:focus,.form-group textarea:focus{border-color:var(--gold)}
 .form-group textarea{min-height:120px;resize:vertical}
 .submit-btn{border-radius:0}
 footer{padding:35px 24px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11px}
-.footer-logo{font:26px "Cormorant Garamond",serif;color:var(--gold)}
+.footer-logo{font:26px "Syne",serif;color:var(--gold)}
 .footer-social{display:flex;justify-content:center;gap:18px;margin:12px}
 .footer-social a:hover{color:var(--gold)}
 
@@ -1293,7 +1293,7 @@ body.light-mode .hero .cta-btn-outline{
     </div>
 
     <div class="contact-form">
-      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--off-white);margin-bottom:1.5rem;">Send a Message</h3>
+      <h3 style="font-family:'Syne',serif;font-size:1.5rem;color:var(--off-white);margin-bottom:1.5rem;">Send a Message</h3>
       <div class="form-group">
         <label>Your Name</label>
         <input type="text" id="fname" placeholder="e.g. Priya Sharma">
