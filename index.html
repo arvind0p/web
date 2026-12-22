@@ -572,6 +572,128 @@ body.light-mode .hero .cta-btn-outline{
   background:rgba(247,250,252,.24)!important;
 }
 
+
+/* DEEP OCEAN + CHAMPAGNE GOLD GLOBAL THEME */
+:root{
+  color-scheme:dark;
+  --bg:#061722;
+  --surface:rgba(8,31,43,.78);
+  --surface2:rgba(14,48,61,.72);
+  --text:#F5F0E6;
+  --muted:#B8C8CC;
+  --line:rgba(218,190,137,.24);
+  --gold:#CDB27A;
+  --gold2:#E8D4A5;
+  --ocean-deep:#061722;
+  --ocean-mid:#0B3040;
+  --champagne:#CDB27A;
+}
+body{background:transparent!important;color:var(--text)}
+body:before{
+ background:linear-gradient(180deg,rgba(4,22,32,.18),rgba(4,22,32,.30) 55%,rgba(4,22,32,.48))!important;
+}
+nav{
+ background:rgba(5,24,34,.82)!important;
+ border-bottom:1px solid rgba(205,178,122,.28)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(135%)!important;
+ backdrop-filter:blur(16px) saturate(135%)!important;
+}
+.nav-links a,.mobile-nav a{color:#D7E1E1!important}
+.nav-links a:hover,.nav-links a.active,.mobile-nav a:hover,.mobile-nav a.active{color:var(--gold2)!important}
+.mobile-nav{
+ background:rgba(5,24,34,.94)!important;
+ border-color:rgba(205,178,122,.25)!important;
+ -webkit-backdrop-filter:blur(16px)!important;
+ backdrop-filter:blur(16px)!important;
+}
+footer{
+ background:rgba(5,23,33,.72)!important;
+ border-top:1px solid rgba(205,178,122,.25)!important;
+ color:#D7E1E1!important;
+}
+button,.btn,.cta-btn,.cta-btn-primary,.submit-btn{
+ background:linear-gradient(135deg,#D7BF8A,#B9975D)!important;
+ color:#10232B!important;
+ border-color:rgba(232,212,165,.65)!important;
+}
+button:hover,.btn:hover,.cta-btn:hover,.cta-btn-primary:hover,.submit-btn:hover{
+ background:linear-gradient(135deg,#E8D4A5,#CDB27A)!important;
+ color:#071B26!important;
+}
+a{accent-color:var(--gold)}
+.stat-card,.exp-item,.skill-card,.achievement-card,.testimonial-card,.tool-item,.blog-card,.contact-item,.blog-stat-card,.blog-comparison-card,.blog-overlay-content,.contact-form,.service-card,.education-card,.project-card,.info-card{
+ background:rgba(7,31,43,.43)!important;
+ border:1px solid rgba(205,178,122,.22)!important;
+ color:#F5F0E6!important;
+ -webkit-backdrop-filter:blur(12px) saturate(135%)!important;
+ backdrop-filter:blur(12px) saturate(135%)!important;
+}
+.stat-card:hover,.exp-item:hover,.skill-card:hover,.achievement-card:hover,.testimonial-card:hover,.tool-item:hover,.blog-card:hover,.contact-item:hover{
+ background:rgba(10,43,56,.56)!important;
+ border-color:rgba(232,212,165,.42)!important;
+}
+input,textarea,select{
+ background:rgba(5,26,37,.64)!important;
+ color:#F5F0E6!important;
+ border-color:rgba(205,178,122,.30)!important;
+}
+input::placeholder,textarea::placeholder{color:#A9BBC0!important}
+body.light-mode{
+ color-scheme:light;
+ --bg:#EAF0EF;
+ --surface:rgba(246,248,243,.88);
+ --surface2:rgba(226,235,231,.84);
+ --text:#17313A;
+ --muted:#536A70;
+ --line:rgba(116,91,49,.22);
+ --gold:#9C7842;
+ --gold2:#795B2D;
+ background:transparent!important;
+ color:#17313A!important;
+}
+body.light-mode:before{
+ background:linear-gradient(180deg,rgba(231,240,239,.62),rgba(227,237,235,.48) 52%,rgba(220,233,231,.62))!important;
+}
+body.light-mode nav{
+ background:rgba(239,245,242,.88)!important;
+ border-bottom:1px solid rgba(156,120,66,.28)!important;
+}
+body.light-mode .mobile-nav{
+ background:rgba(239,245,242,.96)!important;
+ border-color:rgba(156,120,66,.25)!important;
+}
+body.light-mode .nav-links a,body.light-mode .mobile-nav a{color:#34515A!important}
+body.light-mode .nav-links a:hover,body.light-mode .nav-links a.active,body.light-mode .mobile-nav a:hover,body.light-mode .mobile-nav a.active{color:#795B2D!important}
+body.light-mode footer{
+ background:rgba(231,239,236,.86)!important;
+ color:#29454D!important;
+ border-top:1px solid rgba(156,120,66,.26)!important;
+}
+body.light-mode .stat-card,body.light-mode .exp-item,body.light-mode .skill-card,body.light-mode .achievement-card,body.light-mode .testimonial-card,body.light-mode .tool-item,body.light-mode .blog-card,body.light-mode .contact-item,body.light-mode .blog-stat-card,body.light-mode .blog-comparison-card,body.light-mode .blog-overlay-content,body.light-mode .contact-form,body.light-mode .service-card,body.light-mode .education-card,body.light-mode .project-card,body.light-mode .info-card{
+ background:rgba(244,248,244,.78)!important;
+ border:1px solid rgba(156,120,66,.22)!important;
+ color:#17313A!important;
+ box-shadow:0 10px 30px rgba(12,39,45,.08),inset 0 1px 0 rgba(255,255,255,.62)!important;
+}
+body.light-mode .stat-card:hover,body.light-mode .exp-item:hover,body.light-mode .skill-card:hover,body.light-mode .achievement-card:hover,body.light-mode .testimonial-card:hover,body.light-mode .tool-item:hover,body.light-mode .blog-card:hover,body.light-mode .contact-item:hover{
+ background:rgba(250,250,245,.88)!important;
+ border-color:rgba(156,120,66,.38)!important;
+}
+body.light-mode input,body.light-mode textarea,body.light-mode select{
+ background:rgba(250,251,247,.88)!important;
+ color:#17313A!important;
+ border-color:rgba(156,120,66,.30)!important;
+}
+body.light-mode input::placeholder,body.light-mode textarea::placeholder{color:#687C7F!important}
+body.light-mode .hero h1,body.light-mode .hero .hero-role{color:#17313A!important}
+body.light-mode .hero .hero-description{color:#35515A!important}
+body.light-mode .hero .hero-subtitle{color:#795B2D!important}
+body.light-mode button,body.light-mode .btn,body.light-mode .cta-btn,body.light-mode .cta-btn-primary,body.light-mode .submit-btn{
+ background:linear-gradient(135deg,#B99A63,#987440)!important;
+ color:#fff!important;
+ border-color:rgba(121,91,45,.42)!important;
+}
+
 </style>
 
 </head>
