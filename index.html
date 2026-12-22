@@ -1802,7 +1802,7 @@ nav{
  }
  draw();
  document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)cancelAnimationFrame(raf);
+  if(document.hidden){cancelAnimationFrame(raf);raf=0;}
   else if(!raf)draw();
  });
 })();</script>
