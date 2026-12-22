@@ -201,6 +201,36 @@ body:before{z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(11,62,9
 /* Visible overlay layer: canvas is deliberately above page backgrounds but never blocks input. */
 .ocean-background{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.62;display:block;mix-blend-mode:screen}
 
+
+/* LIGHT THEME */
+body.light-mode{
+  color-scheme:light;
+  --bg:#f3f5f7;
+  --surface:#ffffff;
+  --surface2:#e9edf1;
+  --text:#17202b;
+  --muted:#586575;
+  --line:rgba(20,32,45,.14);
+  --gold:#9a7136;
+  --gold2:#805b27;
+  background:var(--bg);
+  color:var(--text);
+}
+body.light-mode:before{
+  background:radial-gradient(ellipse at 75% 8%,rgba(201,166,107,.14),transparent 34%),radial-gradient(ellipse at 5% 55%,rgba(71,98,130,.10),transparent 38%);
+}
+body.light-mode nav{background:rgba(245,247,249,.9);border-bottom-color:var(--line)}
+body.light-mode .mobile-nav{background:#f5f7f9;border-bottom-color:var(--line)}
+body.light-mode .nav-links a,body.light-mode .mobile-nav a{color:#475363}
+body.light-mode .nav-links a:hover,body.light-mode .mobile-nav a:hover{color:var(--gold2)}
+body.light-mode .theme-toggle{background:#fff;color:#17202b;border-color:rgba(20,32,45,.18);box-shadow:0 4px 16px rgba(20,32,45,.08)}
+body.light-mode .contact-item,body.light-mode .contact-form,body.light-mode .stat-card,body.light-mode .skill-card,body.light-mode .achievement-card,body.light-mode .testimonial-card,body.light-mode .blog-card,body.light-mode .tool-item,body.light-mode .blog-overlay,body.light-mode .blog-modal{background:#fff;color:var(--text);border-color:var(--line)}
+body.light-mode .contact-value,body.light-mode .stat-label,body.light-mode .skill-card p,body.light-mode .achievement-card p,body.light-mode .testimonial-card p,body.light-mode .blog-card p{color:#526071}
+body.light-mode input,body.light-mode textarea,body.light-mode select{background:#fff;color:#17202b;border-color:rgba(20,32,45,.2)}
+body.light-mode .mobile-nav a{color:#475363}
+body.light-mode #back-to-top{background:#fff;color:#17202b;border-color:var(--line)}
+body.light-mode .ocean-background{opacity:.18;mix-blend-mode:multiply}
+
 </style>
 
 </head>
@@ -1062,11 +1092,23 @@ body:before{z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(11,62,9
     }
   }
 
-  // THEME TOGGLE
+  // THEME TOGGLE: persist the selected theme and keep the icon in sync
   const themeToggle = document.getElementById('themeToggle');
+  const applyTheme = (mode) => {
+    const isLight = mode === 'light';
+    document.body.classList.toggle('light-mode', isLight);
+    themeToggle.textContent = isLight ? '🌙' : '☀️';
+    themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    themeToggle.setAttribute('aria-pressed', String(isLight));
+    document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
+  };
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('portfolio-theme') || 'dark'; } catch (error) {}
+  applyTheme(savedTheme);
   themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('light-mode');
-    themeToggle.textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️';
+    const nextTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+    applyTheme(nextTheme);
+    try { localStorage.setItem('portfolio-theme', nextTheme); } catch (error) {}
   });
 
   // HAMBURGER
